@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton has score zero and an empty candidate range, as reflected by the singleton entry in Table 2 and the separate boundary explanation in the manuscript. The implication applies from size two onward.",
+      "clause": "size",
+      "conclusion": "Every allowed size generates its own global attainment obligation. A parameter for one size need not work at any other size.",
+      "definitions": "The natural-number size counts the letters and supplies the cardinality of Fin n. Every integer permitted by the lower bound has exactly one natural-number representative.",
+      "dependencies": "This clause uses only the natural-number domain and order from Mathlib. The parameter interval and the domain of the permutations are recorded in their own clauses.",
+      "hypotheses": "The explicit lower bound of two gates the entire proposition. It is the first size for which the upper bound on the paper’s positive parameter admits any value.",
+      "nonvacuity": "The range of sizes includes size two and every larger size. For each of these sizes the parameter one obeys both bounds, so the finite comparison has candidates.",
+      "quantifiers": "The manuscript asks for every integer size at least two. Lean universally quantifies the size before the existence of the parameter and candidate.",
+      "scope_and_credit": "The lower bound makes explicit the effective domain of Pain’s Section 3.2 search once the singleton boundary is accounted for. The claim covers every permitted size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the permutation fixes a letter the summand is zero. At size two the transposition contributes opposite fifth powers, consistent with the zero maximum in Table 2.",
+      "clause": "signed-score",
+      "conclusion": "The expression defines the total used on both sides of the comparison. Its summand is the fifth power of row minus image and its codomain is the integers.",
+      "definitions": "A permutation of the first n positive integers is identified with a bijection of Fin n by subtracting one from each label. Both row and image are cast to integers before subtraction, which preserves the signed fifth power.",
+      "dependencies": "The finite sum uses the universe of Fin n. Its index translation is a bijection and leaves differences unchanged term by term.",
+      "hypotheses": "The ambient size and permutation determine the full domain. The identical score applies to the special candidate and to every competing permutation.",
+      "nonvacuity": "The identity is a permutation and scores zero. The integer type also admits the negative contributions from shifted letters, which are part of Pain’s score.",
+      "quantifiers": "The score is defined for every permutation, and its finite sum ranges over every letter of the underlying set exactly once.",
+      "scope_and_credit": "Pain defines the signed score on page 1 and specializes it to exponent five in Section 3.2. The registered Trureturing theorem treats the cubic score from Pain’s Section 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size two the interval contains only one. For odd sizes the largest permitted parameter is the floor of half the size, and for even sizes half the size itself is allowed.",
+      "clause": "parameter-range",
+      "conclusion": "A witness must be chosen within Pain’s interval and must be used by the same candidate throughout the global score comparison.",
+      "definitions": "Natural-number division by two is floor division. The positive lower bound lets natural parameters represent exactly the displayed integer interval.",
+      "dependencies": "The interval uses the built-in order and division on natural numbers. The bounds also keep the natural-number cut at the size minus the parameter within the indexing domain.",
+      "hypotheses": "Lean requires the parameter to be at least one and no larger than the floor of half the size. Both bounds sit inside the existential witness for that size.",
+      "nonvacuity": "The lower bound on the size makes one admissible in every comparison. The endpoint constraints also give a first block and a reversed final block of positive length.",
+      "quantifiers": "For each allowed size the manuscript asks for one integer parameter. Lean existentially binds that parameter before introducing the candidate and before ranging over competitors.",
+      "scope_and_credit": "The bounds occur in the opening paragraph of Pain’s Section 3.2 and in the setup of equation 3. The target keeps the full range requested by Pain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last shifted row is immediately below the cut at the size minus the parameter. The next row starts the reversed block at image equal to the parameter minus one. The final row maps to zero.",
+      "clause": "candidate-permutation",
+      "conclusion": "The first branch gives images from the parameter through the last index in increasing order. The second branch supplies the integers below the parameter in decreasing order, determining the required bijection.",
+      "definitions": "With row index equal to the paper’s index minus one, the first branch adds the parameter. In the second branch the paper’s image simplifies to the size plus one minus the row, hence Lean uses the size minus one minus its zero-based row.",
+      "dependencies": "The one-based to zero-based conversion preserves both branch membership and image. The row bound ensures the subtractions in the reversed branch do not need truncation.",
+      "hypotheses": "The chosen parameter satisfies both range bounds. Membership in Fin n supplies the row bounds that the two closed paper intervals express with one-based labels.",
+      "nonvacuity": "The two image blocks are disjoint and together cover every zero-based index once. The formula therefore specifies a genuine bijection for each admissible parameter.",
+      "quantifiers": "For the chosen parameter there is a candidate bijection. The defining equality holds at every row in Fin n, leaving a unique image at each row.",
+      "scope_and_credit": "The exact piecewise map is Pain’s equation 3 on page 6, which Section 3.2 invokes explicitly. The formula determines the family used in the fifth-power question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size two the transposition is the unique family candidate and it ties the identity at zero. The singleton calculation is stated separately in the manuscript.",
+      "clause": "global-attainment",
+      "conclusion": "Lean places the arbitrary permutation’s score on the left of the weak inequality and the chosen candidate’s score on the right. This permits a tie and only requires one global maximizer from the family.",
+      "definitions": "The comparison uses the same signed fifth-power score for both permutations. A family member lies in the full permutation group, so bounding all competitors from above expresses attainment of the global maximum.",
+      "dependencies": "The finite attainment statement uses the score, bounds and candidate map already anchored in the earlier clauses. The asymptotic profile and numerical examples in the manuscript are contextual.",
+      "hypotheses": "The size must meet the lower bound, and the candidate must satisfy both parameter bounds and the pointwise shift-and-reverse equations.",
+      "nonvacuity": "The full finite group contains the identity and the candidate family contains the parameter-one member. The chosen family member has its own attainable score inside the full group.",
+      "quantifiers": "Each size has one admissible parameter and one corresponding permutation chosen before the universal quantifier over competing permutations.",
+      "scope_and_credit": "This is Pain’s finite fifth-power hypothesis in the second sentence of Section 3.2. The journal article gives small numerical cases and the asymptotic calculation for the candidate family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0d4f3f5fef410044faca127e20aa25975530edb47764b8c43162ba15205aaa52",
+  "repository": "lean4human/L4H-20261211-001326-9637-PainFifthPowerPermutationMaximum",
+  "reviewer_operation": "site-review-LZdburwqfslcthz4q9acssCicsDmw4KaL8rGRefT4DY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pain defines the signed displacement score in the introduction on page 1. Equation 3 on page 6 specifies the candidate permutations and their parameter interval. The second sentence of the opening paragraph of Section 3.2 on page 8 proposes attainment of the fifth-power maximum in that family. The frozen proposition accounts for the whole finite question by quantifying every size for which the parameter interval is nonempty, choosing one admissible candidate at each size and comparing its signed score with that of every permutation. The manuscript records singleton size separately. Its statements on the asymptotic family profile and the conditional global limit describe the context on page 9.",
+  "source_digest": "e528aebc2b46e7f185d0b8eb8708b969c4642a1f116bd51459fcc7248c789b34",
+  "target_id": "proposition"
+}

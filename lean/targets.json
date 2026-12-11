@@ -24,6 +24,30 @@
           "value": "该断言将整个对称群上的精确最大值归约到一个显式候选族，候选数至多为排列长度的一半。它也为将族内渐近系数用于全局最大值提供了依据。"
         }
       },
+      "review": {
+        "boundary_cases": "At size zero or one the antecedent is false. The manuscript gives the singleton score zero separately. At size two the family member with parameter one ties the identity at zero.",
+        "correspondence": {
+          "conclusion": "At each allowed size an admissible family permutation dominates the score of every permutation of that size, in the weak inequality direction.",
+          "correspondence": "Subtracting one from row and image labels yields Fin n, preserves signed integer displacements, and converts equation 3 to the recorded zero-based branches.",
+          "definitions": "The definitions are the symmetric group on the first n positive integers, the integer sum of fifth powers of row minus image, and the two-branch permutation in equation 3.",
+          "hypotheses": "The size is an integer of at least two and the existential parameter is a positive integer at most the floor of half the size. The witness must be a permutation with the prescribed images.",
+          "reviewer": "site-review-LZdburwqfslcthz4q9acssCicsDmw4KaL8rGRefT4DY",
+          "scope": "The finite fifth-power attainment statement is the proof obligation. The family profile, the limit for family-optimal parameters and the conditional global limit provide the mathematical context on page 9.",
+          "source_statement": "The second sentence of the opening paragraph of Section 3.2 on page 8 asks through an explicit hypothesis whether the finite signed fifth-power maximum is attained in the family defined by equation 3."
+        },
+        "dependencies": "The target imports Mathlib for finite permutations, sums and natural and integer arithmetic. Its finite assertion is independent of a choice of asymptotic optimizer or an assumed answer about other exponents.",
+        "domains": "Sizes and parameters are natural numbers with the displayed bounds, permutations are bijections of Fin n, and the signed score takes integer values.",
+        "evidence": {
+          "audit_sha256": "6d00d4a36a50c9f21853ecd60458472d68d32b4918cb55d7f6cdec9c5b8f3439",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0d4f3f5fef410044faca127e20aa25975530edb47764b8c43162ba15205aaa52"
+        },
+        "nonvacuity": "Every allowed size admits the parameter one and a genuine bijection with the prescribed image blocks. The finite group of competitors contains that bijection and the identity.",
+        "preparer": "site-publication-74600d9cd3fb28cd2639f062b2206d37f848f5aa",
+        "reviewer": "site-review-LZdburwqfslcthz4q9acssCicsDmw4KaL8rGRefT4DY",
+        "source_sha256": "e528aebc2b46e7f185d0b8eb8708b969c4642a1f116bd51459fcc7248c789b34",
+        "target_digest": "ae9e7899e5f3bb7110f974a4db651f242f17792ec0ebd8a3f92c90f820948da2"
+      },
       "source": {
         "authors": [
           "Jean-Christophe Pain"
@@ -34,7 +58,7 @@
         "revision": "74600d9cd3fb28cd2639f062b2206d37f848f5aa",
         "sha256": "e528aebc2b46e7f185d0b8eb8708b969c4642a1f116bd51459fcc7248c789b34"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ae9e7899e5f3bb7110f974a4db651f242f17792ec0ebd8a3f92c90f820948da2"
     }
   }

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is it true that for every integer $n\\ge 2$ there is an integer $s$ in this range for which the following inequality holds for every $\\sigma\\in S_n$?",
+      "id": "size",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_n$ be the group of permutations of $\\{1,\\ldots,n\\}$. For $\\sigma\\in S_n$, define the signed fifth-power score\n$$F_{5,n}(\\sigma)=\\sum_{k=1}^{n}(k-\\sigma(k))^5.$$",
+      "id": "signed-score",
+      "lean_fragment": "    let score : Equiv.Perm (Fin n) → ℤ := fun permutation =>\n      Finset.sum Finset.univ (fun i : Fin n => ((i.val : ℤ) - ((permutation i).val : ℤ)) ^ 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $s$ with $1\\le s\\le\\lfloor n/2\\rfloor$, define the permutation $\\sigma_{n,s}$ by",
+      "id": "parameter-range",
+      "lean_fragment": "    ∃ s : ℕ, 1 ≤ s ∧ s ≤ n / 2 ∧\n      ∃ candidate : Equiv.Perm (Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $s$ with $1\\le s\\le\\lfloor n/2\\rfloor$, define the permutation $\\sigma_{n,s}$ by\n$$\\sigma_{n,s}(k)=\n\\begin{cases}\nk+s & 1\\le k\\le n-s,\\\\\ns+1-(k-(n-s)) & n-s+1\\le k\\le n.\n\\end{cases}$$",
+      "id": "candidate-permutation",
+      "lean_fragment": "      ∃ candidate : Equiv.Perm (Fin n),\n        (∀ i : Fin n,\n          (candidate i).val = if i.val < n - s then i.val + s else n - 1 - i.val) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every integer $n\\ge 2$ there is an integer $s$ in this range for which the following inequality holds for every $\\sigma\\in S_n$?\n$$F_{5,n}(\\sigma)\\le F_{5,n}(\\sigma_{n,s}).$$",
+      "id": "global-attainment",
+      "lean_fragment": "        ∀ permutation : Equiv.Perm (Fin n), score permutation ≤ score candidate",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-74600d9cd3fb28cd2639f062b2206d37f848f5aa",
+  "reading": {
+    "en": {
+      "contribution": "For every permutation size of at least two, the proposition asks for one admissible shift-and-reverse permutation whose signed fifth-power displacement score is at least that of every permutation of the same size. An affirmative answer also makes the asymptotic coefficient of the candidate family apply to the global maximum.",
+      "credit": "Jean-Christophe Pain defined the candidate family in equation three of his 2026 Integers article and posed the fifth-power attainment hypothesis in the opening paragraph of section three point two. He examined small cases and analyzed the asymptotic behavior within the family.",
+      "motivation": "To find the largest signed fifth-power displacement score, direct enumeration must compare all permutations. Pain asks whether one can find the same maximum by comparing an explicit family with at most half as many members as there are letters.",
+      "statement": "Let $S_n$ be the group of permutations of $\\{1,\\ldots,n\\}$. For $\\sigma\\in S_n$, define the signed fifth-power score\n$$F_{5,n}(\\sigma)=\\sum_{k=1}^{n}(k-\\sigma(k))^5.$$\nFor an integer $s$ with $1\\le s\\le\\lfloor n/2\\rfloor$, define the permutation $\\sigma_{n,s}$ by\n$$\\sigma_{n,s}(k)=\n\\begin{cases}\nk+s & 1\\le k\\le n-s,\\\\\ns+1-(k-(n-s)) & n-s+1\\le k\\le n.\n\\end{cases}$$\nIs it true that for every integer $n\\ge 2$ there is an integer $s$ in this range for which the following inequality holds for every $\\sigma\\in S_n$?\n$$F_{5,n}(\\sigma)\\le F_{5,n}(\\sigma_{n,s}).$$\n\nFor the asymptotic analysis within this family, Pain uses the following profile, extended continuously to zero.\n$$G(\\alpha)=\\frac{1}{3}(1-\\alpha)^3\\alpha(3-6\\alpha+13\\alpha^2),\\qquad 0\\le\\alpha\\le\\tfrac12.$$\nIts unique maximizer $\\alpha_*$ is the root of $1-8\\alpha+23\\alpha^2-26\\alpha^3=0$ in $(0,\\tfrac12)$, with $\\alpha_*\\approx0.274$. For any choice of a parameter $s_n$ maximizing the score within the family at size $n$, the corresponding asymptotic parameter ratio is $s_n/n\\to\\alpha_*$. The conjectured attainment would give the global limit\n$$\\lim_{n\\to\\infty}\\frac{\\max_{\\sigma\\in S_n}F_{5,n}(\\sigma)}{n^6}=G(\\alpha_*)\\approx0.0815.$$",
+      "title": "Pain’s fifth-power displacement maximum conjecture for permutations"
+    },
+    "zh": {
+      "contribution": "对每个长度至少为二的排列规模，命题询问是否存在一个满足参数范围的平移反转排列，使其有符号位移五次幂得分至少与同一规模任意排列的得分一样大。若猜想成立，候选族的渐近系数也适用于全局最大值。",
+      "credit": "Jean-Christophe Pain 在二〇二六年发表于 Integers 的论文中用式三定义了候选排列族，并在第三节第二小节的首段提出五次幂全局最大值在族内取得的假设。他还考察了小规模情形，分析了族内得分的渐近行为。",
+      "motivation": "直接寻找有符号位移五次幂得分的最大值，需要比较所有排列。Jean-Christophe Pain 询问能否只在一个显式排列族内比较得分并取得同一最大值。该族的候选数至多为排列长度的一半。",
+      "statement": "设 $S_n$ 是集合 $\\{1,\\ldots,n\\}$ 的对称群。对 $\\sigma\\in S_n$ 定义有符号五次幂得分\n$$F_{5,n}(\\sigma)=\\sum_{k=1}^{n}(k-\\sigma(k))^5.$$\n对满足 $1\\le s\\le\\lfloor n/2\\rfloor$ 的整数 $s$，定义排列 $\\sigma_{n,s}$ 为\n$$\\sigma_{n,s}(k)=\n\\begin{cases}\nk+s & 1\\le k\\le n-s,\\\\\ns+1-(k-(n-s)) & n-s+1\\le k\\le n.\n\\end{cases}$$\n对每个整数 $n\\ge 2$，是否都存在上述范围内的整数 $s$，使下式对所有 $\\sigma\\in S_n$ 成立？\n$$F_{5,n}(\\sigma)\\le F_{5,n}(\\sigma_{n,s}).$$\n\n在候选族内，Pain 用以下函数描述得分的渐近行为，这里将该函数连续延拓至零。\n$$G(\\alpha)=\\frac{1}{3}(1-\\alpha)^3\\alpha(3-6\\alpha+13\\alpha^2),\\qquad 0\\le\\alpha\\le\\tfrac12.$$\n其唯一最大点 $\\alpha_*$ 是 $1-8\\alpha+23\\alpha^2-26\\alpha^3=0$ 在 $(0,\\tfrac12)$ 内的根，且 $\\alpha_*\\approx0.274$。对每个 $n$ 在族内任取一个使得分最大的参数 $s_n$，均有 $s_n/n\\to\\alpha_*$。若族内取值猜想成立，则全局最大值满足\n$$\\lim_{n\\to\\infty}\\frac{\\max_{\\sigma\\in S_n}F_{5,n}(\\sigma)}{n^6}=G(\\alpha_*)\\approx0.0815.$$",
+      "title": "Pain 的排列五次幂位移最大值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-001326-9637-PainFifthPowerPermutationMaximum",
+  "review_scope": {
+    "boundary_cases": "At size zero or one the antecedent is false. The manuscript gives the singleton score zero separately. At size two the family member with parameter one ties the identity at zero.",
+    "correspondence": {
+      "conclusion": "At each allowed size an admissible family permutation dominates the score of every permutation of that size, in the weak inequality direction.",
+      "correspondence": "Subtracting one from row and image labels yields Fin n, preserves signed integer displacements, and converts equation 3 to the recorded zero-based branches.",
+      "definitions": "The definitions are the symmetric group on the first n positive integers, the integer sum of fifth powers of row minus image, and the two-branch permutation in equation 3.",
+      "hypotheses": "The size is an integer of at least two and the existential parameter is a positive integer at most the floor of half the size. The witness must be a permutation with the prescribed images.",
+      "reviewer": "site-review-LZdburwqfslcthz4q9acssCicsDmw4KaL8rGRefT4DY",
+      "scope": "The finite fifth-power attainment statement is the proof obligation. The family profile, the limit for family-optimal parameters and the conditional global limit provide the mathematical context on page 9.",
+      "source_statement": "The second sentence of the opening paragraph of Section 3.2 on page 8 asks through an explicit hypothesis whether the finite signed fifth-power maximum is attained in the family defined by equation 3."
+    },
+    "dependencies": "The target imports Mathlib for finite permutations, sums and natural and integer arithmetic. Its finite assertion is independent of a choice of asymptotic optimizer or an assumed answer about other exponents.",
+    "domains": "Sizes and parameters are natural numbers with the displayed bounds, permutations are bijections of Fin n, and the signed score takes integer values.",
+    "nonvacuity": "Every allowed size admits the parameter one and a genuine bijection with the prescribed image blocks. The finite group of competitors contains that bijection and the identity.",
+    "preparer": "site-publication-74600d9cd3fb28cd2639f062b2206d37f848f5aa",
+    "reviewer": "site-review-LZdburwqfslcthz4q9acssCicsDmw4KaL8rGRefT4DY",
+    "source_sha256": "e528aebc2b46e7f185d0b8eb8708b969c4642a1f116bd51459fcc7248c789b34",
+    "target_digest": "ae9e7899e5f3bb7110f974a4db651f242f17792ec0ebd8a3f92c90f820948da2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Christophe Pain"
+    ],
+    "locator": "Section 3.2, pages 8 and 9, from the opening paragraph on family attainment to the global asymptotic formula. The candidate family is defined in equation 3 on page 6.\n第 3.2 节第 8 至 9 页，从节首的族内取值假设至全局渐近公式。候选族定义见第 6 页式（3）。",
+    "path": "README.md",
+    "prior_credit": "Jean-Christophe Pain introduced the shift-and-reverse family and used the family-attainment hypothesis in his fifth-power analysis.\nJean-Christophe Pain 定义了平移后反转的排列族，并在五次幂分析中使用了族内取值假设。",
+    "revision": "74600d9cd3fb28cd2639f062b2206d37f848f5aa",
+    "sha256": "e528aebc2b46e7f185d0b8eb8708b969c4642a1f116bd51459fcc7248c789b34"
+  },
+  "source_digest": "e528aebc2b46e7f185d0b8eb8708b969c4642a1f116bd51459fcc7248c789b34",
+  "sources": {
+    "README.md": {
+      "sha256": "e528aebc2b46e7f185d0b8eb8708b969c4642a1f116bd51459fcc7248c789b34"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    let score : Equiv.Perm (Fin n) → ℤ := fun permutation =>\n      Finset.sum Finset.univ (fun i : Fin n => ((i.val : ℤ) - ((permutation i).val : ℤ)) ^ 5)\n    ∃ s : ℕ, 1 ≤ s ∧ s ≤ n / 2 ∧\n      ∃ candidate : Equiv.Perm (Fin n),\n        (∀ i : Fin n,\n          (candidate i).val = if i.val < n - s then i.val + s else n - 1 - i.val) ∧\n        ∀ permutation : Equiv.Perm (Fin n), score permutation ≤ score candidate\n",
+    "state": "preparing",
+    "target_digest": "ae9e7899e5f3bb7110f974a4db651f242f17792ec0ebd8a3f92c90f820948da2"
+  },
+  "target_id": "proposition"
+}
