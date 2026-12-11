@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-001326-9637-PainFifthPowerPermutationMaximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S_n$ be the group of permutations of $\\{1,\\ldots,n\\}$. For $\\sigma\\in S_n$, define the signed fifth-power score\n$$F_{5,n}(\\sigma)=\\sum_{k=1}^{n}(k-\\sigma(k))^5.$$\nFor an integer $s$ with $1\\le s\\le\\lfloor n/2\\rfloor$, define the permutation $\\sigma_{n,s}$ by\n$$\\sigma_{n,s}(k)=\n\\begin{cases}\nk+s & 1\\le k\\le n-s,\\\\\ns+1-(k-(n-s)) & n-s+1\\le k\\le n.\n\\end{cases}$$\nIs it true that for every integer $n\\ge 2$ there is an integer $s$ in this range for which the following inequality holds for every $\\sigma\\in S_n$?\n$$F_{5,n}(\\sigma)\\le F_{5,n}(\\sigma_{n,s}).$$\n\nFor the asymptotic analysis within this family, Pain uses the following profile, extended continuously to zero.\n$$G(\\alpha)=\\frac{1}{3}(1-\\alpha)^3\\alpha(3-6\\alpha+13\\alpha^2),\\qquad 0\\le\\alpha\\le\\tfrac12.$$\nIts unique maximizer $\\alpha_*$ is the root of $1-8\\alpha+23\\alpha^2-26\\alpha^3=0$ in $(0,\\tfrac12)$, with $\\alpha_*\\approx0.274$. For any choice of a parameter $s_n$ maximizing the score within the family at size $n$, the corresponding asymptotic parameter ratio is $s_n/n\\to\\alpha_*$. The conjectured attainment would give the global limit\n$$\\lim_{n\\to\\infty}\\frac{\\max_{\\sigma\\in S_n}F_{5,n}(\\sigma)}{n^6}=G(\\alpha_*)\\approx0.0815.$$",
+          "title": "Pain’s fifth-power displacement maximum conjecture for permutations",
+          "value": "The assertion reduces an exact maximum over the full symmetric group to a search over an explicit family with at most half as many candidates as there are letters. It also justifies using the family’s asymptotic coefficient for the global maximum."
+        },
+        "zh": {
+          "statement": "设 $S_n$ 是集合 $\\{1,\\ldots,n\\}$ 的对称群。对 $\\sigma\\in S_n$ 定义有符号五次幂得分\n$$F_{5,n}(\\sigma)=\\sum_{k=1}^{n}(k-\\sigma(k))^5.$$\n对满足 $1\\le s\\le\\lfloor n/2\\rfloor$ 的整数 $s$，定义排列 $\\sigma_{n,s}$ 为\n$$\\sigma_{n,s}(k)=\n\\begin{cases}\nk+s & 1\\le k\\le n-s,\\\\\ns+1-(k-(n-s)) & n-s+1\\le k\\le n.\n\\end{cases}$$\n对每个整数 $n\\ge 2$，是否都存在上述范围内的整数 $s$，使下式对所有 $\\sigma\\in S_n$ 成立？\n$$F_{5,n}(\\sigma)\\le F_{5,n}(\\sigma_{n,s}).$$\n\n在候选族内，Pain 用以下函数描述得分的渐近行为，这里将该函数连续延拓至零。\n$$G(\\alpha)=\\frac{1}{3}(1-\\alpha)^3\\alpha(3-6\\alpha+13\\alpha^2),\\qquad 0\\le\\alpha\\le\\tfrac12.$$\n其唯一最大点 $\\alpha_*$ 是 $1-8\\alpha+23\\alpha^2-26\\alpha^3=0$ 在 $(0,\\tfrac12)$ 内的根，且 $\\alpha_*\\approx0.274$。对每个 $n$ 在族内任取一个使得分最大的参数 $s_n$，均有 $s_n/n\\to\\alpha_*$。若族内取值猜想成立，则全局最大值满足\n$$\\lim_{n\\to\\infty}\\frac{\\max_{\\sigma\\in S_n}F_{5,n}(\\sigma)}{n^6}=G(\\alpha_*)\\approx0.0815.$$",
+          "title": "Pain 的排列五次幂位移最大值猜想",
+          "value": "该断言将整个对称群上的精确最大值归约到一个显式候选族，候选数至多为排列长度的一半。它也为将族内渐近系数用于全局最大值提供了依据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Pain"
+        ],
+        "locator": "Section 3.2, pages 8 and 9, from the opening paragraph on family attainment to the global asymptotic formula. The candidate family is defined in equation 3 on page 6.\n第 3.2 节第 8 至 9 页，从节首的族内取值假设至全局渐近公式。候选族定义见第 6 页式（3）。",
+        "path": "README.md",
+        "prior_credit": "Jean-Christophe Pain introduced the shift-and-reverse family and used the family-attainment hypothesis in his fifth-power analysis.\nJean-Christophe Pain 定义了平移后反转的排列族，并在五次幂分析中使用了族内取值假设。",
+        "revision": "74600d9cd3fb28cd2639f062b2206d37f848f5aa",
+        "sha256": "e528aebc2b46e7f185d0b8eb8708b969c4642a1f116bd51459fcc7248c789b34"
+      },
+      "state": "preparing",
+      "target_digest": "ae9e7899e5f3bb7110f974a4db651f242f17792ec0ebd8a3f92c90f820948da2"
+    }
+  }
 }
